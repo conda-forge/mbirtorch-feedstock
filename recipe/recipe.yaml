@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: mbirtorch
-  version: "0.2.0"
+  version: "0.2.1"
 
 package:
   name: ${{ name|lower }}
@@ -10,20 +10,17 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: f8c8ad4f3fb6c97e25b80b796d1e95c6695ac0cda780b342dda8e1915ec8c83b
+  sha256: 2e86d4c0cb956b778042ab0dc9418bacbe421d206cbcfcf5abb09b685fbf81bf
 
 build:
   noarch: python
   number: 0
   script: python -m pip install . -vv --no-deps --no-build-isolation
-  python:
-    entry_points:
-      - mbirtorch-hsnt = mbirtorch.hsnt.cli:main
 
 requirements:
   host:
     - python ${{ python_min }}.*
-    - setuptools >=61
+    - setuptools >=77
     - wheel
     - pip
   run:
@@ -53,8 +50,6 @@ tests:
       python_version:
         - ${{ python_min }}.*
         - "*"
-  - script:
-      - mbirtorch-hsnt --help
 
 about:
   homepage: https://github.com/cabouman/mbirtorch
